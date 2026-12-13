@@ -1,0 +1,4 @@
+# LF everywhere, so build.py gives the same index.html on every machine
+* text=auto eol=lf
+*.jpg binary
+*.png binary

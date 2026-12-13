@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.swp
+
+# one-time import helper; it holds paths on the author's machine
+scripts/import-from-cowork.sh

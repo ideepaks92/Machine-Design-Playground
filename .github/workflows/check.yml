@@ -1,0 +1,23 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: index.html is built from src/ and vendor/
+        run: python3 scripts/build.py --check
+
+      - name: every script parses
+        run: for f in vendor/*.js src/js/*.js src/js/studies/*.js; do node --check "$f"; done
+
+      - name: math core unit tests
+        run: node --test tests/math.test.js
